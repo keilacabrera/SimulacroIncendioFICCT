@@ -27,6 +27,8 @@ public class GestorSimulacion : MonoBehaviour
     public EstadoSimulacion Estado { get; private set; }
 
     float tiempoEmergencia;
+    bool jugadorEnZonaSegura;
+    bool personaRescatada;
 
     void Start()
     {
@@ -82,18 +84,50 @@ public class GestorSimulacion : MonoBehaviour
     }
 
     // La llama la zona segura cuando el jugador entra.
+    // La llama la zona segura cuando entra el jugador.
     public void LlegarZonaSegura()
     {
         if (Estado != EstadoSimulacion.Emergencia)
-        {
             return;
-        }
+
+        if (jugadorEnZonaSegura)
+            return;
+
+        jugadorEnZonaSegura = true;
+
         objetivos.Cumplir(1);
+
         if (tiempoEmergencia > tiempoIdeal)
         {
             penalizaciones.Agregar("Evacuación lenta", 10);
         }
-        Terminar(true, "Llegaste a la zona segura.");
+
+        ComprobarEvacuacionCompleta();
+    }
+
+    // La llama la persona desorientada cuando llega a la zona segura.
+    public void RegistrarRescate()
+    {
+        if (Estado != EstadoSimulacion.Emergencia)
+            return;
+
+        if (personaRescatada)
+            return;
+
+        personaRescatada = true;
+
+        objetivos.Cumplir(2);
+
+        ComprobarEvacuacionCompleta();
+    }
+
+    // Comprueba si ambos llegaron a la zona segura.
+    void ComprobarEvacuacionCompleta()
+    {
+        if (jugadorEnZonaSegura && personaRescatada)
+        {
+            Terminar(true, "¡Evacuación completada! Todos llegaron a la zona segura.");
+        }
     }
 
     // La llaman los peligros (por ejemplo, el humo).

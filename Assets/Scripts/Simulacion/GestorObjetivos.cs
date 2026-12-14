@@ -5,7 +5,12 @@ using UnityEngine;
 public class GestorObjetivos : MonoBehaviour
 {
     [SerializeField] TMP_Text texto;
-    [SerializeField] string[] objetivos = { "Activa la alarma", "Llega a la zona segura" };
+    [SerializeField] string[] objetivos =
+    {
+        "Activa la alarma",
+        "Llega a la zona segura",
+        "Rescata a la persona desorientada"
+    };
 
     bool[] cumplidos;
 

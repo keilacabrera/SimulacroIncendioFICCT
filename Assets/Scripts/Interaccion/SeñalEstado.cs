@@ -27,7 +27,7 @@ public class SenalEstado : MonoBehaviour
 
     public void MostrarPasoLibre()
     {
-        Aplicar(colorLibre, 0f, "PASO LIBRE");
+        Aplicar(colorLibre, 1f, "PASO LIBRE");
     }
 
     void Aplicar(Color color, float pulso, string mensaje)

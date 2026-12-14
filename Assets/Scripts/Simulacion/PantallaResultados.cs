@@ -16,7 +16,7 @@ public class PantallaResultados : MonoBehaviour
     public void MostrarInicio()
     {
         MostrarPanel("SIMULACRO DE EVACUACIÓN",
-            "Busca el pulsador de alarma y actívalo con E.\nDespués sal por la ruta que esté libre.\n\nPulsa Enter para empezar",
+            "Busca el pulsador de alarma y actívalo con E.\nUna Persona esta en problemas, necesita tu ayuda.\nDespués sal por la ruta que esté libre.\n\nPulsa Enter para empezar",
             Color.white);
         reloj.gameObject.SetActive(false);
     }

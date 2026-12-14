@@ -18,6 +18,9 @@ public class GestorSimulacion : MonoBehaviour
     [SerializeField] float tiempoLimite = 60f;   // si se acaba, la evacuación falla
     [SerializeField] float tiempoIdeal = 30f;    // si se tarda más, se penaliza
 
+    [Header("Actividad normal")]
+    [SerializeField] ActividadNormalPersona[] actividadesPersonas;
+
     [Header("Eventos")]
     [SerializeField] UnityEvent alIniciarEmergencia;
 
@@ -116,6 +119,23 @@ public class GestorSimulacion : MonoBehaviour
     void CambiarEstado(EstadoSimulacion nuevo)
     {
         Estado = nuevo;
+
+        // Controlar la actividad de las personas.
+        foreach (ActividadNormalPersona persona in actividadesPersonas)
+        {
+            if (persona == null)
+                continue;
+
+            if (nuevo == EstadoSimulacion.Normal)
+            {
+                persona.IniciarActividad();
+            }
+            else
+            {
+                persona.DetenerActividad();
+            }
+        }
+
         Debug.Log("Estado: " + nuevo);
 
         // El jugador solo se mueve y usa cosas en Normal y en Emergencia.

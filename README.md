@@ -39,6 +39,7 @@ Esc | En el editor suelta el ratón; en el ejecutable cierra el programa
 
 ## Dónde está cada cosa
 Carpeta | Contenido
+|---|---|
 Assets/Scripts | Movimiento del jugador y límite del escenario
 Assets/Scripts/Interaccion | Contrato de interacción, rayo del jugador, puerta, interruptor y letrero
 Assets/Scripts/Simulacion | Estados del simulacro, alarma, objetivos, humo, zona segura y resultados
